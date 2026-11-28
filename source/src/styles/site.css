@@ -214,3 +214,24 @@ img{max-width:100%}
 .l-him{background:var(--him);left:0%}
 .l-her{background:var(--her);left:100%}
 .l-msg{margin:14px 0 0;font-size:14px;color:var(--pencil)}
+
+/* iPhone: fill the whole screen behind Safari's bars, keep content clear of the bottom toolbar */
+:root{--safe-b:calc(env(safe-area-inset-bottom, 0px) + 0px)}
+.stage,.cstage{height:100vh;height:100lvh}
+.meter-in{padding-top:max(10px, env(safe-area-inset-top, 0px))}
+.mlabels{min-width:11ch;padding-right:2px}
+@media (max-width:760px){
+  :root{--safe-b:calc(env(safe-area-inset-bottom, 0px) + 78px);--ground:calc(13% + 60px)}
+  .mlabels{font-size:20px}
+  .scene-img{bottom:var(--safe-b);max-height:calc(100svh - 215px - 40px)}
+  .c-ev{justify-content:center;padding-bottom:var(--safe-b)}
+  .c-card{width:min(56vw,30svh)}
+  .c-info{padding:12px 14px}
+  .c-info h3{font-size:34px;margin-bottom:4px}
+  .c-info dl{gap:4px;padding-top:8px}
+  .c-info dl div{grid-template-columns:56px 1fr}
+  .c-info dd{font-size:14px}
+  .c-info .btn{margin-top:10px;padding:7px 14px;font-size:14px}
+  .c-final{top:16%}
+  .music{bottom:calc(16px + env(safe-area-inset-bottom, 0px))}
+}

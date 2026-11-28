@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true }); // Safari's bars growing/shrinking shouldn't re-measure the story
 
 // always start the story from the top (a refresh mid-story would land inside a pinned scene)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
