@@ -4,6 +4,10 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// always start the story from the top (a refresh mid-story would land inside a pinned scene)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // smooth scrolling (skipped for reduced motion)
@@ -299,4 +303,34 @@ tl.to({}, { duration: 0.8 }, 21.5); // hold the last frame before the page moves
       if (audio.paused) { wanted = true; play(); } else { wanted = false; audio.pause(); show(false); }
     });
   }).catch(() => {});
+}
+
+// loading screen: wait for the pictures (or 15 s at most), then measure everything once more
+{
+  const loader = document.getElementById('loader');
+  const him = document.getElementById('lHim'), her = document.getElementById('lHer'), msg = document.getElementById('lMsg');
+  const imgs = [...document.images];
+  const total = imgs.length;
+  let done = 0, finished = false;
+  const step = () => {
+    const f = Math.min(1, done / total);
+    him.style.left = f * 50 + '%';
+    her.style.left = 100 - f * 50 + '%';
+  };
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    him.style.left = her.style.left = '50%';
+    window.scrollTo(0, 0);
+    ScrollTrigger.refresh();
+    setTimeout(() => loader.classList.add('done'), 350);
+  };
+  imgs.forEach((img) => {
+    img.loading = 'eager';
+    const ok = () => { done++; step(); if (done >= total) finish(); };
+    if (img.complete) ok(); else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
+  });
+  setTimeout(() => { msg.textContent = 'Almost there…'; }, 6000);
+  setTimeout(finish, 15000);
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 }

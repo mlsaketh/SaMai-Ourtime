@@ -1,6 +1,6 @@
 // Edit this file to fill in the real details. Everything on the events section reads from here.
 export const couple = {
-  names: 'Lakshmi Saketh & Vidyamai',
+  names: '#SaMai',
   families: 'Motakatla & Bathula',
   city: 'Hyderabad',
   rsvpUrl: 'https://forms.cloud.microsoft/r/x5FUz9GJPh',

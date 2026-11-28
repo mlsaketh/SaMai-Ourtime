@@ -10,12 +10,18 @@ const petals = Array.from({ length: 16 }, (_, i) => i);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{`${couple.names} · Our Story`}</title>
-  <meta name="description" content="Lakshmi Saketh & Vidyamai · Sangeet 15 Dec and Wedding 16 Dec 2026, Hyderabad · Reception 19 Dec 2026, Ongole" />
+  <meta name="description" content="#SaMai · Lakshmi Saketh & Vidyamai · Sangeet 15 Dec and Wedding 16 Dec 2026, Hyderabad · Reception 19 Dec 2026, Ongole" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <p class="l-names">{couple.names}</p>
+    <p class="l-title">Our Story</p>
+    <div class="l-track" aria-hidden="true"><span class="l-dot l-him" id="lHim"></span><span class="l-dot l-her" id="lHer"></span></div>
+    <p class="l-msg" id="lMsg">Gathering our memories…</p>
+  </div>
 
   <!-- distance meter: blue = him, pink = her -->
   <div class="meter" aria-hidden="true">

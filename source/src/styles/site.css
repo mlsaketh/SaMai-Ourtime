@@ -96,7 +96,7 @@ img{max-width:100%}
 .cap .n{display:block;font-family:var(--hand);font-size:22px;color:var(--pencil);line-height:1}
 .cap h2{font-family:var(--hand);font-weight:700;font-size:clamp(36px,8vw,58px);line-height:1;margin:2px 0 6px}
 .cap p{font-family:var(--hand);font-size:clamp(24px,5.4vw,32px);line-height:1.15;margin:0 auto;max-width:22ch;text-wrap:balance}
-.cap0 .kicker{font-family:var(--body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--pencil);margin-bottom:4px;max-width:none}
+.cap0 .kicker{font-family:var(--body);font-size:15px;letter-spacing:.12em;text-transform:none;color:var(--pencil);margin-bottom:4px;max-width:none}
 .cap0 h1{font-family:var(--hand);font-weight:700;font-size:clamp(46px,10vw,74px);line-height:.95;margin:0 0 8px;text-wrap:balance}
 .cap0 .sub{font-family:var(--body);font-size:15px;color:var(--pencil);max-width:30ch}
 .cue{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);z-index:6}
@@ -182,10 +182,10 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){.cp{animation:none;display:none}}
 
 /* memory polaroids beside a scene */
-.memory{--mw:min(27vw,370px);position:absolute;left:50%;top:52%;width:var(--mw);margin:0 0 0 calc(var(--mw) / -2);padding:9px 9px 6px;background:#fffdf8;border-radius:4px;box-shadow:0 18px 40px rgba(45,41,38,.24);z-index:6;visibility:hidden}
+.memory{--mw:min(27vw,370px,44svh);position:absolute;left:50%;top:52%;width:var(--mw);margin:0 0 0 calc(var(--mw) / -2);padding:9px 9px 6px;background:#fffdf8;border-radius:4px;box-shadow:0 18px 40px rgba(45,41,38,.24);z-index:6;visibility:hidden}
 .memory img{display:block;width:100%;border-radius:2px}
 .memory figcaption{font-family:var(--hand);font-size:clamp(20px,2vw,26px);text-align:center;padding:6px 0 2px;color:var(--ink)}
-.memory.wide{--mw:min(30vw,440px)}
+.memory.wide{--mw:min(30vw,440px,64svh)}
 @media (max-width:899px){.memory{--mw:min(78vw,46svh)}.memory.wide{--mw:min(88vw,520px)}}
 
 .rsvp .btn{margin-top:18px}
@@ -202,3 +202,15 @@ img{max-width:100%}
 @keyframes pulse{50%{box-shadow:0 6px 18px rgba(195,154,62,.35)}}
 .music:focus-visible{outline:2px solid var(--him);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.music.playing{animation:none}}
+
+/* loading screen: the two dots walk toward each other as pictures arrive */
+.loader{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;transition:opacity .7s ease,visibility .7s}
+.loader.done{opacity:0;visibility:hidden}
+.l-names{margin:0;font-size:15px;letter-spacing:.12em;color:var(--pencil)}
+.l-title{margin:0 0 18px;font-family:var(--hand);font-weight:700;font-size:clamp(46px,10vw,72px);line-height:1}
+.l-track{position:relative;width:min(260px,70vw);height:18px}
+.l-track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed var(--line)}
+.l-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;transition:left .4s ease}
+.l-him{background:var(--him);left:0%}
+.l-her{background:var(--her);left:100%}
+.l-msg{margin:14px 0 0;font-size:14px;color:var(--pencil)}
