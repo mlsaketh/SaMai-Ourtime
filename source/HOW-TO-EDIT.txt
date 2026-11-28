@@ -1,0 +1,5 @@
+This folder is the editable source of the site. The files one level up are the finished website that GitHub serves.
+1. Open this "source" folder in a terminal.  2. npm install (first time)  3. npm run dev -> http://localhost:4321
+4. Edit src/data/events.js (dates, venues), src/pages/index.astro (text), public/art (pictures).
+5. npm run build, then copy the contents of source/dist to the top of the repo (or ask Claude to repackage).
+Music: the site plays music/song.mp3 from the top of the repo.
