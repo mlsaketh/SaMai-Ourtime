@@ -1,0 +1,170 @@
+---
+import '../styles/site.css';
+import { couple, events } from '../data/events.js';
+const title = 'Our Story';
+const petals = Array.from({ length: 16 }, (_, i) => i);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{`${couple.names} · Our Story`}</title>
+  <meta name="description" content="Lakshmi Saketh & Vidyamai · Sangeet 15 Dec and Wedding 16 Dec 2026, Hyderabad · Reception 19 Dec 2026, Ongole" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- distance meter: blue = him, pink = her -->
+  <div class="meter" aria-hidden="true">
+    <div class="meter-in">
+      <div class="track">
+        <span class="dot him" id="dotHim"></span>
+        <span class="dot her" id="dotHer"></span>
+        <svg class="mheart" id="mHeart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.4 1.1 4.1 2.4h3C14.2 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+      <div class="mlabels">
+        <span class="ml" data-ml="1">Pune</span>
+        <span class="ml" data-ml="2">Hyderabad</span>
+        <span class="ml" data-ml="3">Tampa · Dallas</span>
+        <span class="ml" data-ml="4">Tampa</span>
+        <span class="ml" data-ml="5">Atlanta</span>
+        <span class="ml" data-ml="6">Hyderabad</span>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" src="music/song.mp3" loop preload="none"></audio>
+  <button class="music" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false" hidden>
+    <svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    <svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+  </button>
+
+  <section id="journey" aria-label="Our story">
+    <div class="stage" id="stage">
+
+      <!-- backgrounds -->
+      <div class="bg" id="bgPune"><img src="art/pune.webp" alt="" /></div>
+      <img class="scene-img" id="sceneHyd" src="art/scene-hyd.webp" alt="The two of you a little closer among your friends in front of Charminar." />
+      <figure class="memory" id="memHyd"><img src="art/mem-rides.webp" alt="Bike rides with friends around Hyderabad." /><figcaption>Rides around Hyderabad</figcaption></figure>
+      <figure class="memory" id="memTampa"><img src="art/mem-universal.webp" alt="Snacks and laughs with friends at Universal." /><figcaption>Universal with the gang</figcaption></figure>
+      <figure class="memory wide" id="memSprings"><img src="art/mem-springs.webp" alt="Snorkelling with friends and a manatee at the springs." /><figcaption>Springs with the manatees</figcaption></figure>
+      <figure class="memory wide" id="memSmokies"><img src="art/mem-smokies.webp" alt="An autumn trip to the Smoky Mountains with friends." /><figcaption>Fall in the Smokies</figcaption></figure>
+      <figure class="memory" id="memStreet"><img src="art/mem-streetfood.webp" alt="Street food with friends near the old fort." /><figcaption>Street-food evenings</figcaption></figure>
+      <figure class="memory" id="memResto"><img src="art/mem-restaurant.webp" alt="Pizza and pasta night with friends." /><figcaption>Pizza and pasta nights</figcaption></figure>
+      <figure class="memory" id="memCatan"><img src="art/mem-catan.webp" alt="Board game night with friends at home in Atlanta." /><figcaption>Catan game nights</figcaption></figure>
+      <img class="scene-img" id="sceneSplit" src="art/scene-split.webp" alt="Split scene: him with friends in Tampa, her with friends in Dallas." />
+      <img class="scene-img" id="sceneTampa" src="art/scene-tampa.webp" alt="Sunset on the Tampa riverfront, the two of you side by side, surrounded by friends." />
+      <div class="bg" id="bgAtl"><img src="art/atlanta.webp" alt="" /></div>
+      <div class="wash" id="washSunset"></div>
+      <div class="wash" id="washDay"></div>
+      <div class="full" id="bgMandapam"><img src="art/mandapam.webp" alt="" /></div>
+
+
+      <!-- road -->
+      <svg class="road" id="road" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 11 C 120 8, 230 13, 360 10 S 600 8, 720 12 S 900 9, 1000 11" pathLength="1" />
+      </svg>
+
+      <!-- people -->
+      <img class="actor friends" id="friends" src="art/friends.webp" alt="" />
+      <img class="actor person" id="groomY" src="art/groom-young.webp" alt="" />
+      <img class="actor person" id="brideY" src="art/bride-young.webp" alt="" />
+      <img class="actor person" id="groom" src="art/groom.webp" alt="" />
+      <img class="actor person" id="bride" src="art/bride.webp" alt="" />
+      <img class="actor eating" id="eating" src="art/eating.webp" alt="" />
+
+      <!-- vehicles -->
+      <div class="veh bus" id="bus">
+        <img class="body" src="art/bus.webp" alt="" />
+        <span class="wheel" style="left:22.1%"><img src="art/buswheel.webp" alt="" /></span>
+        <span class="wheel" style="left:72.5%"><img src="art/buswheel.webp" alt="" /></span>
+      </div>
+      <div class="veh car" id="car">
+        <img class="body" src="art/car.webp" alt="" />
+        <span class="wheel" style="left:19.6%"><img src="art/carwheel.webp" alt="" /></span>
+        <span class="wheel" style="left:80.9%"><img src="art/carwheel.webp" alt="" /></span>
+      </div>
+      <div class="plane" id="planeA"><img src="art/planegrey.webp" alt="" /><span class="tag him">to Tampa</span></div>
+      <div class="plane" id="planeB"><img src="art/planegrey.webp" alt="" /><span class="tag her">to Dallas</span></div>
+      <div class="plane flip" id="planeC1"><img src="art/planecolor.webp" alt="" /><span class="tag her">to Tampa</span></div>
+      <div class="plane" id="planeC2"><img src="art/planecolor.webp" alt="" /><span class="tag">home to Hyderabad</span></div>
+
+      <!-- finale -->
+      <svg class="bigheart" id="bigHeart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.4 1.1 4.1 2.4h3C14.2 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
+      <figure class="polaroid" id="polaroid">
+        <img src="art/wedding-group.webp" alt="The couple in wedding clothes, garlanded, surrounded by all their friends in full colour." />
+      </figure>
+      <div class="petals" aria-hidden="true">{petals.map((i) => <span class="petal" style={`--i:${i}`}></span>)}</div>
+
+      <!-- captions -->
+      <div class="cap cap0 is-on" data-cap="0">
+        <p class="kicker">{couple.names}</p>
+        <h1>{title}</h1>
+        <p class="sub">Two people, six cities, and every mile in between.</p>
+      </div>
+      <div class="cap" data-cap="1"><span class="n">1</span><h2>Pune</h2><p>Same circle, opposite ends.</p></div>
+      <div class="cap" data-cap="2"><span class="n">2</span><h2>Hyderabad</h2><p>A little closer.</p></div>
+      <div class="cap" data-cap="3"><span class="n">3</span><h2>Tampa · Dallas</h2><p>Two new cities, almost a thousand miles apart.</p></div>
+      <div class="cap" data-cap="4"><span class="n">4</span><h2>Tampa</h2><p>We met, and the world got its color back.</p></div>
+      <div class="cap" data-cap="5"><span class="n">5</span><h2>Atlanta</h2><p>One city. A lot closer.</p></div>
+      <div class="cap" data-cap="6"><span class="n">6</span><h2>Hyderabad</h2><p>No distance at all.</p></div>
+
+      <div class="cue" id="cue">Scroll to begin
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="celebrate" aria-labelledby="ch">
+    <div class="cstage" id="cstage">
+      <img class="c-sky" id="cSky" src="art/n-sky.webp" alt="" />
+      <img class="c-hills" id="cHills" src="art/n-hills.webp" alt="" />
+      <img class="c-garden" id="cGarden" src="art/n-garden.webp" alt="" />
+      <div class="c-garland" id="cGarland" style="background-image:url(art/n-garland.webp)" aria-hidden="true"></div>
+      <div class="c-petals" aria-hidden="true">{petals.map((i) => <span class="cp" style={`--i:${i}`}></span>)}</div>
+
+      <div class="c-head" id="cHead">
+        <p class="kicker">The celebrations</p>
+        <h2 id="ch">Under the open sky</h2>
+        <p>Here's where and when we'll celebrate. Keep scrolling.</p>
+      </div>
+
+      {events.map((e, i) => (
+        <article class="c-ev" data-ev={i} aria-label={e.name}>
+          <figure class="c-card"><img src={e.image} alt={`${e.name} illustration`} /></figure>
+          <div class="c-info">
+            <span class="c-n">0{i + 1} / 0{events.length}</span>
+            <h3>{e.name}</h3>
+            <p class="c-line">{e.line}</p>
+            <dl>
+              <div><dt>Date</dt><dd class={e.date ? '' : 'tbd'}>{e.date || 'To be announced'}</dd></div>
+              <div><dt>Time</dt><dd class={e.time ? '' : 'tbd'}>{e.time || 'To be announced'}</dd></div>
+              <div><dt>Venue</dt><dd class={e.venue ? '' : 'tbd'}>{e.venue || 'To be announced'}</dd></div>
+              {e.dress && <div><dt>Dress</dt><dd>{e.dress}</dd></div>}
+            </dl>
+            {e.mapUrl && <a class="btn" href={e.mapUrl}>Open in Maps</a>}
+          </div>
+        </article>
+      ))}
+
+      <img class="c-end" id="cEnd" src="art/n-end.webp" alt="The two of you from behind, sitting under the banyan tree at sunset." />
+      <div class="c-final" id="cFinal"><h2>We can't wait to celebrate with you.</h2></div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <svg class="knot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-8.8-8.6C1.8 8.2 3.8 5 7 5c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20z"/></svg>
+    <h2>Will you be there?</h2>
+    <p>Let us know you're coming. It takes a minute.</p>
+    <a class="btn" href={couple.rsvpUrl}>RSVP</a>
+    <p class="fam">With love, the {couple.families} families</p>
+  </section>
+
+  <script>
+    import '../scripts/journey.js';
+  </script>
+</body>
+</html>
