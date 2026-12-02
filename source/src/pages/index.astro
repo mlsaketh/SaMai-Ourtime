@@ -151,7 +151,12 @@ const petals = Array.from({ length: 16 }, (_, i) => i);
               <div><dt>Venue</dt><dd class={e.venue ? '' : 'tbd'}>{e.venue || 'To be announced'}</dd></div>
               {e.dress && <div><dt>Dress</dt><dd>{e.dress}</dd></div>}
             </dl>
-            {e.mapUrl && <a class="btn" href={e.mapUrl}>Open in Maps</a>}
+            <div class="btns">
+              {e.mapUrl && <a class="btn" href={e.mapUrl}>Open in Maps</a>}
+              {e.live && (couple.liveUrl
+                ? <a class="btn btn-live" href={couple.liveUrl}><span class="dot-live" aria-hidden="true"></span>Watch live</a>
+                : <span class="btn btn-live soon"><span class="dot-live" aria-hidden="true"></span>Live link coming soon</span>)}
+            </div>
           </div>
         </article>
       ))}
@@ -165,7 +170,15 @@ const petals = Array.from({ length: 16 }, (_, i) => i);
     <svg class="knot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-8.8-8.6C1.8 8.2 3.8 5 7 5c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3.2 0 5.2 3.2 3.8 6.4C19 15.6 12 20 12 20z"/></svg>
     <h2>Will you be there?</h2>
     <p>Let us know you're coming. It takes a minute.</p>
-    <a class="btn" href={couple.rsvpUrl}>RSVP</a>
+    <div class="btns center">
+      <a class="btn" href={couple.rsvpUrl}>RSVP</a>
+    </div>
+    <div class="live-note">
+      <p>Can't make it? Watch the wedding live.<br /><span>Wednesday, 16 December 2026 · 8:05 AM IST</span></p>
+      {couple.liveUrl
+        ? <a class="btn btn-live" href={couple.liveUrl}><span class="dot-live" aria-hidden="true"></span>Watch live</a>
+        : <span class="btn btn-live soon"><span class="dot-live" aria-hidden="true"></span>Live link coming soon</span>}
+    </div>
     <p class="fam">With love, the {couple.families} families</p>
   </section>
 

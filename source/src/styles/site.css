@@ -235,3 +235,19 @@ img{max-width:100%}
   .c-final{top:16%}
   .music{bottom:calc(16px + env(safe-area-inset-bottom, 0px))}
 }
+
+/* buttons row and wedding live stream */
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btns.center{justify-content:center}
+.btns .btn{margin-top:14px}
+.btn-live{display:inline-flex;align-items:center;gap:8px;border-color:#c0394b;color:#a3293a;pointer-events:auto}
+.btn-live.soon{border-style:dashed;border-color:#d9a3ab;color:#9a6a72;font-weight:600;cursor:default}
+.dot-live{width:8px;height:8px;border-radius:50%;background:#d23b4f;animation:livepulse 1.6s ease-in-out infinite}
+.btn-live.soon .dot-live{background:#d9a3ab;animation:none}
+@keyframes livepulse{50%{opacity:.35}}
+.live-note{margin:34px auto 0;max-width:420px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fffaf2}
+.live-note p{margin:0 0 4px;color:var(--ink)}
+.live-note p span{font-size:14px;color:var(--pencil)}
+.live-note .btn{margin-top:12px}
+@media (max-width:760px){.c-info .btns{gap:8px;flex-wrap:nowrap}.c-info .btns .btn{margin-top:10px;padding:7px 11px;font-size:13px;white-space:nowrap}.c-info .btn-live{gap:6px}}
+@media (prefers-reduced-motion:reduce){.dot-live{animation:none}}

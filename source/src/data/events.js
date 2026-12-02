@@ -4,6 +4,8 @@ export const couple = {
   families: 'Motakatla & Bathula',
   city: 'Hyderabad',
   rsvpUrl: 'https://forms.cloud.microsoft/r/x5FUz9GJPh',
+  // Wedding live stream. Paste the YouTube (or other) link between the quotes; leave empty to show "coming soon".
+  liveUrl: '',
 };
 
 const ARDEN = 'Arden Lakefront, Kavvaguda, Shamshabad, Hyderabad';
@@ -30,6 +32,7 @@ export const events = [
     time: 'Muhurtham 8:05 AM (Dhanur Lagnam)',
     venue: ARDEN,
     mapUrl: ARDEN_MAP,
+    live: true,
     dress: '',
   },
   {
