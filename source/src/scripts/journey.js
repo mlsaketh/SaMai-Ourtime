@@ -240,7 +240,7 @@ tl.to({}, { duration: 0.8 }, 21.5); // hold the last frame before the page moves
     scrollTrigger: {
       trigger: '#celebrate',
       start: 'top top',
-      end: () => '+=' + window.innerHeight * 10,
+      end: () => '+=' + window.innerHeight * 10 * ((2.0 + evs.length * 2.5 + 2.1) / 11.6),
       pin: '#cstage',
       scrub: reduce ? true : 0.9,
       invalidateOnRefresh: true,
@@ -276,30 +276,36 @@ tl.to({}, { duration: 0.8 }, 21.5); // hold the last frame before the page moves
     .to({}, { duration: 0.8 }, e + 1.3);
 }
 
-// background music: starts on the guest's first tap (browsers block sound before that),
-// the button toggles it, and everything stays hidden if no music file was uploaded
+// background music: tries to start on its own; browsers usually block sound until the guest taps,
+// so the "Tap to open our story" button on the loading screen starts it. The corner button pauses/plays.
+let startMusic = () => {};
 {
   const audio = $('#bgm'), btn = $('#musicBtn');
-  let wanted = true; // play on first interaction unless the guest turned it off
+  let wanted = true, hasSong = false;
   const show = (on) => {
     btn.classList.toggle('playing', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
   };
   const play = () => {
+    if (!hasSong) return;
     audio.volume = 0.7;
     const p = audio.play();
     if (p) p.then(() => show(true)).catch(() => show(false));
   };
+  startMusic = () => { if (wanted) play(); };
+  const first = (e) => {
+    if (e.target.closest && e.target.closest('#musicBtn')) return;
+    ['pointerdown', 'keydown', 'touchend', 'click'].forEach((t) => window.removeEventListener(t, first, true));
+    if (wanted && audio.paused) play();
+  };
   fetch(audio.src, { method: 'HEAD' }).then((r) => {
     if (!r.ok) return;
+    hasSong = true;
     btn.hidden = false;
-    const first = (e) => {
-      if (e.target.closest && e.target.closest('#musicBtn')) return;
-      ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, first, true));
-      if (wanted) play();
-    };
-    ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.addEventListener(t, first, true));
+    audio.preload = 'auto';
+    play(); // works where the browser allows autoplay
+    ['pointerdown', 'keydown', 'touchend', 'click'].forEach((t) => window.addEventListener(t, first, true));
     btn.addEventListener('click', () => {
       if (audio.paused) { wanted = true; play(); } else { wanted = false; audio.pause(); show(false); }
     });
@@ -324,14 +330,20 @@ tl.to({}, { duration: 0.8 }, 21.5); // hold the last frame before the page moves
     him.style.left = her.style.left = '50%';
     window.scrollTo(0, 0);
     ScrollTrigger.refresh();
-    setTimeout(() => loader.classList.add('done'), 350);
+    msg.textContent = 'Our story is ready.';
+    const open = document.getElementById('lOpen');
+    open.hidden = false;
+    open.addEventListener('click', () => {
+      startMusic();
+      loader.classList.add('done');
+    }, { once: true });
   };
   imgs.forEach((img) => {
     img.loading = 'eager';
     const ok = () => { done++; step(); if (done >= total) finish(); };
     if (img.complete) ok(); else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
   });
-  setTimeout(() => { msg.textContent = 'Almost there…'; }, 6000);
+  setTimeout(() => { if (!finished) msg.textContent = 'Almost there…'; }, 6000);
   setTimeout(finish, 15000);
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

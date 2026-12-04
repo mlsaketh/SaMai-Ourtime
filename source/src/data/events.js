@@ -13,17 +13,6 @@ const ARDEN_MAP = 'https://maps.app.goo.gl/i1Cbg7h3X9bayxFQ8';
 
 export const events = [
   {
-    id: 'sangeet',
-    name: 'Sangeet',
-    line: 'Music, dancing, and everyone we love on one floor.',
-    image: 'art/ev_sangeet.webp',
-    date: 'Tuesday, 15 December 2026',
-    time: '4:00 PM',
-    venue: ARDEN,
-    mapUrl: ARDEN_MAP,
-    dress: '',
-  },
-  {
     id: 'wedding',
     name: 'Wedding',
     line: 'Jeelakarra bellam at the Sumuhurtham, under the open sky.',

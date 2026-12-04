@@ -10,7 +10,7 @@ const petals = Array.from({ length: 16 }, (_, i) => i);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{`${couple.names} · Our Story`}</title>
-  <meta name="description" content="#SaMai · Lakshmi Saketh & Vidyamai · Sangeet 15 Dec and Wedding 16 Dec 2026, Hyderabad · Reception 19 Dec 2026, Ongole" />
+  <meta name="description" content="#SaMai · Lakshmi Saketh & Vidyamai · Wedding 16 Dec 2026, Hyderabad · Reception 19 Dec 2026, Ongole" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -21,6 +21,10 @@ const petals = Array.from({ length: 16 }, (_, i) => i);
     <p class="l-title">Our Story</p>
     <div class="l-track" aria-hidden="true"><span class="l-dot l-him" id="lHim"></span><span class="l-dot l-her" id="lHer"></span></div>
     <p class="l-msg" id="lMsg">Gathering our memories…</p>
+    <button class="l-open" id="lOpen" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      Tap to open our story
+    </button>
   </div>
 
   <!-- distance meter: blue = him, pink = her -->

@@ -251,3 +251,11 @@ img{max-width:100%}
 .live-note .btn{margin-top:12px}
 @media (max-width:760px){.c-info .btns{gap:8px;flex-wrap:nowrap}.c-info .btns .btn{margin-top:10px;padding:7px 11px;font-size:13px;white-space:nowrap}.c-info .btn-live{gap:6px}}
 @media (prefers-reduced-motion:reduce){.dot-live{animation:none}}
+
+/* tap to open: this tap is what lets the song start (browsers block sound until the guest taps) */
+.l-open{margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;border:1.5px solid var(--gold);background:#fffaf2;color:var(--ink);font:600 16px var(--body);cursor:pointer;box-shadow:0 8px 22px rgba(195,154,62,.22);animation:openpulse 2.2s ease-in-out infinite}
+.l-open[hidden]{display:none}
+.l-open svg{width:18px;height:18px;color:var(--gold)}
+.l-open:focus-visible{outline:2px solid var(--him);outline-offset:3px}
+@keyframes openpulse{50%{box-shadow:0 8px 30px rgba(195,154,62,.45)}}
+@media (prefers-reduced-motion:reduce){.l-open{animation:none}}
