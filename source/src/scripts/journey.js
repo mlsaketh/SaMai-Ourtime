@@ -340,8 +340,10 @@ let startMusic = () => {};
   };
   imgs.forEach((img) => {
     img.loading = 'eager';
+    // count a picture once it has loaded AND been fully decoded, so Safari never shows it half-drawn
     const ok = () => { done++; step(); if (done >= total) finish(); };
-    if (img.complete) ok(); else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
+    const ready = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(ok);
+    if (img.complete) ready(); else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', ok, { once: true }); }
   });
   setTimeout(() => { if (!finished) msg.textContent = 'Almost there…'; }, 6000);
   setTimeout(finish, 15000);
