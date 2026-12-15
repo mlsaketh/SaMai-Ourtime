@@ -5,7 +5,7 @@ export const couple = {
   city: 'Hyderabad',
   rsvpUrl: 'https://forms.cloud.microsoft/r/x5FUz9GJPh',
   // Wedding live stream. Paste the YouTube (or other) link between the quotes; leave empty to show "coming soon".
-  liveUrl: '',
+  liveUrl: 'https://hifistreamers.in/vidyamai-weds-lakshmi-saketh',
 };
 
 const ARDEN = 'Arden Lakefront, Kavvaguda, Shamshabad, Hyderabad';
